@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules/
+.remotion/
+build/
+out/
+preview-frames/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Secrets / API keys
+.env
+*.env
+
+# Generated video projects
+projects/

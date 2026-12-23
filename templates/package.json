@@ -1,0 +1,33 @@
+{
+  "name": "studio-short-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render:toon": "tsx ../cli/index.ts render DemoToon out/toon.mp4 --entry src/index.ts --public-dir ../assets",
+    "render:hybrid": "tsx ../cli/index.ts render DemoHybrid out/hybrid.mp4 --entry src/index.ts --public-dir ../assets"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.540",
+    "@remotion/three": "4.0.540",
+    "@remotion/transitions": "4.0.540",
+    "d3-geo": "^3.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540",
+    "three": "0.186.1",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.0",
+    "@types/topojson-client": "^3.1.0",
+    "@types/three": "0.186.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  }
+}
