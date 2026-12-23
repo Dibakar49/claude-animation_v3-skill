@@ -49,7 +49,7 @@ npm test                   # unit + CLI + 57-FX + geometry tests
 - **No Grain Over 3D:** never layer procedural grain over `<View>` scenes.
 - **AI Semantic Routing:** never hardcode demo topics or use keyword matching; validate plans with `studio plan --validate`.
 - **WebGL, Hygiene & Verification:** always pass `--gl=angle --timeout=240000`, run `npm run typecheck` before bundling and `npm test` before shipping, visually inspect renders, and never commit `.env` or reference frames.
-- **Node 18 Compatibility:** keep the `typeof Config.setRspack === "function"` guard in `templates/remotion.config.ts`.
+- **Node 18+ Universal Runtime (`tsx`):** `package.json` declares `"engines": { "node": ">=18" }` and uses `tsx` / `tsx --test` (plus `path.dirname(fileURLToPath(import.meta.url))` instead of `import.meta.dirname` in `cli/` and `tests/`). Keep the `typeof Config.setRspack === "function"` guard in `templates/remotion.config.ts`. Run the CLI via `npm run studio` or `tsx cli/index.ts` (not `./cli/index.ts` directly on Node 18/20).
 - **Single Asset Store:** keep `assets/data/world.topojson` (232 countries) and `assets/fonts/` (7 OFL TTFs) once under `assets/` with zero external vision SDK deps.
 
 ## 5. Engines at a Glance

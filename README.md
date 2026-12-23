@@ -15,7 +15,7 @@ Unified **TypeScript + FFmpeg** AI video animation skill built for Remotion 4 an
 - **Key engineering & isolation guarantees:**
   1. **Skill Lock:** generate videos inside a copied `projects/<video-name>/` directory; keep `engine/`, `cli/`, `assets/`, `templates/`, `references/`, `tests/`, and docs locked unless upgrading the skill.
   2. `cli/audio.ts` handles both directory and `.wav` file paths safely via `path.extname`.
-  3. `templates/remotion.config.ts` guards `Config.setRspack` safely for Node 18.
+  3. Universal **Node 18/20/22/24+** runtime via `tsx` (`"engines": { "node": ">=18" }`, `tsx --test`, `fileURLToPath(import.meta.url)`, plus `Config.setRspack` guard in `templates/remotion.config.ts`). Run CLI via `npm run studio` or `tsx cli/index.ts`.
   4. `engine/core/lipsync.ts` exports `mouthAt` and `mouthSampleAt` for VO-synced animation.
   5. `engine/index.ts` exports `aimSplit` (`offsetY = 0.22`) for split-screen 3D framing with divider `Captions` at `yPct={0.49}`.
   6. `normalizeFeatures()` in `Map2D.tsx` fixes per-ring winding on `world.topojson` (232 countries), filters separate `Siachen Glacier`, and stitches `INDIA_CROWN_RING` seamlessly in both `Map2D` and `Globe3D`.
