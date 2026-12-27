@@ -1,0 +1,42 @@
+{
+  "name": "content-skill-v3",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified TypeScript + FFmpeg AI video animation skill (3D Toon, Remotion Timeline, Maps, Documentary/Story, 57 Post-FX, EDL, Audio & QA)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "studio": "./cli/index.ts"
+  },
+  "scripts": {
+    "studio": "tsx cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "preflight": "tsx cli/index.ts preflight"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.540",
+    "@remotion/three": "4.0.540",
+    "@remotion/transitions": "4.0.540",
+    "d3-geo": "^3.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540",
+    "three": "0.186.1",
+    "topojson-client": "^3.1.0",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.0",
+    "@types/three": "0.186.0",
+    "@types/topojson-client": "^3.1.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  }
+}

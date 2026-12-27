@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUnusedLocals": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@studio/engine": ["./engine/index.ts"]
+    }
+  },
+  "include": ["cli/**/*.ts", "engine/**/*.ts", "engine/**/*.tsx", "templates/src/**/*.ts", "templates/src/**/*.tsx", "tests/**/*.ts"],
+  "exclude": ["node_modules", "templates/node_modules", "templates/remotion.config.ts"]
+}
