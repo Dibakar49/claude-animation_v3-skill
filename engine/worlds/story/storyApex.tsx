@@ -174,11 +174,12 @@ export const TerminalHackerStage2D: React.FC<{
           {lines.map((ln, i) => {
             const col = ln.kind === "cmd" ? "#38bdf8" : ln.kind === "ok" ? "#4ade80" : ln.kind === "warn" ? "#facc15" : "#e2e8f0";
             const prefix = ln.kind === "cmd" ? "$ " : ln.kind === "ok" ? "[OK] " : ln.kind === "warn" ? "[!] " : "> ";
+            const displayText = ln.kind === "cmd" ? ln.text.replace(/^\$\s*/, "") : ln.text;
             const isLast = i === lines.length - 1;
             return (
               <div key={i} style={{ color: col, whiteSpace: "pre-wrap" }}>
                 <span style={{ opacity: 0.75, fontWeight: 900 }}>{prefix}</span>
-                <span>{ln.text.slice(0, ln.visibleChars)}</span>
+                <span>{displayText.slice(0, ln.visibleChars)}</span>
                 {isLast && blink ? <span style={{ background: accentColor, color: "#05070c", marginLeft: 3 }}> </span> : null}
               </div>
             );

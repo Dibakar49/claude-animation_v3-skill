@@ -42,7 +42,7 @@ export function computeGeoClusterBounds(points: readonly [number, number][]): Ge
 
 // ─── 2. GeopoliticsHud2D ─────────────────────────────────────────────────────
 
-/** Broadcast Vox/Johnny-Harris map telemetry overlay: live lat/lon, compass rose, and distance pill. */
+/** Broadcast editorial map telemetry overlay: live lat/lon, compass rose, and distance pill. */
 export const GeopoliticsHud2D: React.FC<{
   center: [number, number];
   headingDeg?: number;
@@ -50,22 +50,48 @@ export const GeopoliticsHud2D: React.FC<{
   unit?: "km" | "mi";
   regionTitle?: string;
   accentColor?: string;
-}> = ({ center, headingDeg = 0, distanceKm, unit = "km", regionTitle, accentColor = "#ffd23f" }) => {
+  position?: "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
+  compassPosition?: "topRight" | "topLeft" | "bottomRight" | "none";
+}> = ({
+  center,
+  headingDeg = 0,
+  distanceKm,
+  unit = "km",
+  regionTitle,
+  accentColor = "#ffd23f",
+  position = "topLeft",
+  compassPosition = "topRight",
+}) => {
   const [lon, lat] = center;
   const latStr = `${Math.abs(lat).toFixed(2)}°${lat >= 0 ? "N" : "S"}`;
   const lonStr = `${Math.abs(lon).toFixed(2)}°${lon >= 0 ? "E" : "W"}`;
 
+  const cardPos: React.CSSProperties =
+    position === "topRight"
+      ? { top: 44, right: 44 }
+      : position === "bottomLeft"
+        ? { bottom: 44, left: 44 }
+        : position === "bottomRight"
+          ? { bottom: 44, right: 44 }
+          : { top: 44, left: 44 };
+
+  const compassPos: React.CSSProperties =
+    compassPosition === "topLeft"
+      ? { top: 44, left: 44 }
+      : compassPosition === "bottomRight"
+        ? { bottom: 44, right: 44 }
+        : { top: 44, right: 44 };
+
   return (
     <AbsoluteFill style={{ pointerEvents: "none", fontFamily: "ui-monospace, Menlo, monospace" }}>
-      {/* Top-left coordinate & region pill */}
+      {/* Coordinate & region pill */}
       <div
         style={{
           position: "absolute",
-          top: 56,
-          left: 48,
+          ...cardPos,
           padding: "12px 20px",
           borderRadius: 16,
-          background: "rgba(10, 15, 28, 0.86)",
+          background: "rgba(10, 15, 28, 0.88)",
           border: `1.5px solid ${accentColor}66`,
           boxShadow: "0 12px 30px rgba(0,0,0,0.45)",
         }}
@@ -85,34 +111,35 @@ export const GeopoliticsHud2D: React.FC<{
         ) : null}
       </div>
 
-      {/* Top-right compass rose */}
-      <div
-        style={{
-          position: "absolute",
-          top: 56,
-          right: 48,
-          width: 78,
-          height: 78,
-          borderRadius: 999,
-          background: "rgba(10, 15, 28, 0.86)",
-          border: "2px solid rgba(255,255,255,0.22)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 12px 28px rgba(0,0,0,0.45)",
-        }}
-      >
-        <div style={{ position: "absolute", top: 6, fontSize: 13, fontWeight: 900, color: accentColor }}>N</div>
+      {/* Compass rose */}
+      {compassPosition !== "none" && (
         <div
           style={{
-            width: 4,
-            height: 40,
-            borderRadius: 4,
-            background: `linear-gradient(180deg, #ef4444 0%, #ef4444 50%, #e2e8f0 50%, #e2e8f0 100%)`,
-            transform: `rotate(${headingDeg.toFixed(1)}deg)`,
+            position: "absolute",
+            ...compassPos,
+            width: 78,
+            height: 78,
+            borderRadius: 999,
+            background: "rgba(10, 15, 28, 0.88)",
+            border: "2px solid rgba(255,255,255,0.22)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 12px 28px rgba(0,0,0,0.45)",
           }}
-        />
-      </div>
+        >
+          <div style={{ position: "absolute", top: 6, fontSize: 13, fontWeight: 900, color: accentColor }}>N</div>
+          <div
+            style={{
+              width: 4,
+              height: 40,
+              borderRadius: 4,
+              background: `linear-gradient(180deg, #ef4444 0%, #ef4444 50%, #e2e8f0 50%, #e2e8f0 100%)`,
+              transform: `rotate(${headingDeg.toFixed(1)}deg)`,
+            }}
+          />
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

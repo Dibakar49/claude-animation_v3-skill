@@ -72,12 +72,15 @@ export const TacticalZoneRing2D: React.FC<{
               opacity={0.78}
             />
             <text
-              x={cx + r.radiusPx - 6}
-              y={cy - 8}
+              x={cx}
+              y={cy - r.radiusPx - 7}
               fill={color}
-              fontSize={16}
+              stroke="rgba(5,10,20,0.85)"
+              strokeWidth={4}
+              paintOrder="stroke"
+              fontSize={15}
               fontWeight={800}
-              textAnchor="end"
+              textAnchor="middle"
               fontFamily="ui-monospace, Menlo, monospace"
             >
               {r.label}

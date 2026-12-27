@@ -453,7 +453,7 @@ export interface LowerThird2DProps {
   style?: React.CSSProperties;
 }
 
-/** 5-style broadcast lower-third nameplate with accent slash reveal and optional pulsing LIVE dot. */
+/** 5-style broadcast lower-third nameplate with clean vertical accent bar and optional pulsing LIVE dot. */
 export const LowerThird2D: React.FC<LowerThird2DProps> = ({
   name,
   role,
@@ -501,12 +501,12 @@ export const LowerThird2D: React.FC<LowerThird2DProps> = ({
       {variant !== "pill" && (
         <div
           style={{
-            width: variant === "broadcast" ? 8 : 5,
-            height: role ? 54 : 34,
-            borderRadius: 6,
+            width: variant === "broadcast" ? 6 : 5,
+            height: role ? 52 : 32,
+            borderRadius: 999,
             background: accentColor,
-            transform: variant === "broadcast" ? "skewX(-12deg)" : undefined,
-            boxShadow: `0 0 14px ${accentColor}88`,
+            boxShadow: `0 0 12px ${accentColor}77`,
+            flexShrink: 0,
           }}
         />
       )}
@@ -878,7 +878,7 @@ export interface PhoneChatThread2DProps {
   style?: React.CSSProperties;
 }
 
-/** Realistic animated DM / iMessage / WhatsApp thread with deterministic typing indicator before incoming bubbles. */
+/** Realistic animated mobile chat thread with deterministic typing indicator before incoming bubbles. */
 export const PhoneChatThread2D: React.FC<PhoneChatThread2DProps> = ({
   contactName,
   statusText = "online",

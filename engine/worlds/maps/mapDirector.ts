@@ -86,7 +86,7 @@ export interface MapCameraTourState {
 }
 
 /**
- * Multi-stop Johnny-Harris / Vox style animated map camera tour with parabolic swoop zoom-out
+ * Multi-stop editorial animated map camera tour with parabolic swoop zoom-out
  * during travel between distant stops and steady hold-dwell at each destination.
  */
 export function evaluateMapCameraTour(stops: readonly MapTourStop[], frame: number): MapCameraTourState {

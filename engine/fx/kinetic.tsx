@@ -149,7 +149,7 @@ export interface KineticStackLine {
   appearAtFrame?: number;
 }
 
-/** Multi-line beat-synced slam typography (Hormozi / Vox / Ali Abdaal style title stack). */
+/** Multi-line beat-synced editorial slam typography title stack. */
 export const KineticStack2D: React.FC<{
   lines: readonly KineticStackLine[];
   defaultAccentColor?: string;
